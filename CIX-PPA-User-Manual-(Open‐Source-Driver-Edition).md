@@ -1,6 +1,6 @@
 ## Overview
 
-This manual is intended for **kernel developers and community early adopters** who want to install and use the CIX open-source driver solution on the Radxa Orion O6 platform (CIX Sky1 SoC).
+This manual is intended for **kernel developers and community early adopters** who want to install and use the CIX open-source driver solution on the Radxa Orion O6 platform (CIX P1 SoC).
 
 ### About the Open-Source Driver Solution
 
@@ -20,6 +20,28 @@ The open-source driver solution is built on the upstream mainline kernel. It is 
 > - Enthusiasts interested in an open-source driver stack
 >
 > For a stable production environment, use the closed-source driver solution (kernel 6.6)
+
+---
+
+## Quick Start
+
+> See section 5 for full details. If Debian 13 is already installed, follow these two steps to deploy immediately.
+
+**Step 1: Configure the backports repository and install required firmware**
+
+```bash
+# Add the backports repository
+echo "deb http://deb.debian.org/debian trixie-backports main contrib non-free non-free-firmware" | sudo tee -a /etc/apt/sources.list
+sudo apt update && sudo apt install firmware-misc-nonfree libgl1-mesa-dri -t trixie-backports
+```
+
+**Step 2: One-command driver installation**
+
+```bash
+curl -fsSL https://archive.cixtech.com/cix-repo-community.sh | sudo sh
+```
+
+When prompted to select a driver version, enter **2** for the open-source driver. After installation completes, run `sudo reboot`.
 
 ---
 
@@ -46,7 +68,7 @@ The open-source driver solution is built on the upstream mainline kernel. It is 
 
 ### 1.2 What is CIX PPA?
 
-CIX PPA is a software repository built by CIX Technology specifically for its ARM64 platform (Sky1/Sky1P SoC), containing:
+CIX PPA is a software repository built by CIX Technology specifically for its ARM64 platform (P1 SoC), containing:
 
 | Category | Contents |
 |----------|----------|
@@ -97,7 +119,7 @@ CIX previously provided full DD Image files requiring users to flash an entire d
 
 ### 3.1 Hardware Requirements
 
-- **SoC**: CIX Sky1 series
+- **SoC**: CIX P1 series
 - **Platform**: Radxa Orion O6
 - **BIOS**: Update to the latest version following the [Radxa documentation](https://docs.radxa.com/orion/o6/low-level-dev/bios)
 
