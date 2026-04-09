@@ -21,7 +21,7 @@
 
 ### 1.2 CIX PPA 是什么？
 
-CIX PPA 是 CIX Technology 为旗下 ARM64 平台（Sky1/Sky1P SoC）专门构建的软件仓库，包含：
+CIX PPA 是 CIX Technology 为旗下 ARM64 平台（Sky1 SoC）专门构建的软件仓库，包含：
 
 | 类别 | 内容 |
 |------|------|
@@ -72,7 +72,7 @@ Debian 官方仓库提供通用软件，但不包含 CIX 专有硬件的驱动�
 
 ### 3.1 硬件要求
 
-- **SoC**: CIX Sky1 或 Sky1P 系列芯片
+- **SoC**: CIX Sky1 系列芯片
 - **平台**: Radxa Orion O6
 - **BIOS**: 根据 [Radxa 文档 ](https://docs.radxa.com/orion/o6/low-level-dev/bios)更新到最新
 
