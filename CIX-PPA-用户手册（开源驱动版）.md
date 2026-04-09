@@ -1,6 +1,6 @@
 ## 概述
 
-本手册面向**内核开发者与社区尝鲜用户**，介绍如何在 Radxa Orion O6（CIX Sky1 SoC）平台上安装和使用 CIX 开源驱动方案。
+本手册面向**内核开发者与社区尝鲜用户**，介绍如何在 Radxa Orion O6（CIX P1 SoC）平台上安装和使用 CIX 开源驱动方案。
 
 ### 开源驱动方案简介
 
@@ -20,6 +20,28 @@
 > - 对开源驱动栈感兴趣的技术爱好者
 >
 > 如需稳定的生产环境，建议使用闭源驱动版本（内核 6.6）
+
+---
+
+## 快速开始
+
+> 完整说明见第 5 章。已安装好 Debian 13 的用户可按以下两步直接部署。
+
+**步骤一：配置 backports 源并安装依赖固件**
+
+```bash
+# 添加 backports 源（国内用户可替换为国内镜像，详见 5.1.1）
+echo "deb http://deb.debian.org/debian trixie-backports main contrib non-free non-free-firmware" | sudo tee -a /etc/apt/sources.list
+sudo apt update && sudo apt install firmware-misc-nonfree libgl1-mesa-dri -t trixie-backports
+```
+
+**步骤二：一键安装驱动**
+
+```bash
+curl -fsSL https://archive.cixtech.com/cix-repo-community.sh | sudo sh
+```
+
+脚本提示选择驱动版本时，输入 **2** 选择开源驱动，安装完成后执行 `sudo reboot` 重启。
 
 ---
 
@@ -46,7 +68,7 @@
 
 ### 1.2 CIX PPA 是什么？
 
-CIX PPA 是 CIX Technology 为旗下 ARM64 平台（Sky1/Sky1P SoC）专门构建的软件仓库，包含：
+CIX PPA 是 CIX Technology 为旗下 ARM64 平台（P1 SoC）专门构建的软件仓库，包含：
 
 | 类别 | 内容 |
 |------|------|
@@ -97,7 +119,7 @@ Debian 官方仓库提供通用软件，但不包含 CIX 专有硬件的驱动�
 
 ### 3.1 硬件要求
 
-- **SoC**: CIX Sky1 系列芯片
+- **SoC**: CIX P1 系列芯片
 - **平台**: Radxa Orion O6
 - **BIOS**: 根据 [Radxa 文档 ](https://docs.radxa.com/orion/o6/low-level-dev/bios)更新到最新
 
