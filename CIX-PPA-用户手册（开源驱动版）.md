@@ -1,6 +1,6 @@
 ## 概述
 
-本手册面向**内核开发者与社区尝鲜用户**，介绍如何在 Radxa Orion O6（CIX P1 SoC）平台上安装和使用 CIX 开源驱动方案。
+本手册面向**内核开发者与社区尝鲜用户**，介绍如何在 Radxa Orion O6/Radxa Orion O6N（CIX P1 SoC）平台上安装和使用 CIX 开源驱动方案。
 
 ### 开源驱动方案简介
 
@@ -120,8 +120,14 @@ Debian 官方仓库提供通用软件，但不包含 CIX 专有硬件的驱动�
 ### 3.1 硬件要求
 
 - **SoC**: CIX P1 系列芯片
-- **平台**: Radxa Orion O6
-- **BIOS**: 根据 [Radxa 文档 ](https://docs.radxa.com/orion/o6/low-level-dev/bios)更新到最新
+- **平台**: Radxa Orion O6/Radxa Orion O6N
+- **BIOS**: 根据 Radxa 文档更新到最新
+  - Orion O6: https://docs.radxa.com/orion/o6/low-level-dev/bios
+  - Orion O6N: https://docs.radxa.com/orion/o6n/low-level-dev/bios
+
+
+> ⚠️ **BIOS 配置（7.0 内核必须）**：刷写 BIOS 完成后，需手动进入 BIOS 开启以下选项，否则 7.0 内核部分驱动加载会失败：
+> `Device Manager` → `Platform Configuration` → `Compliance Configuration` → **Enable ACPI SCMI**
 
 ### 3.2 软件要求
 
@@ -161,7 +167,7 @@ Debian 官方仓库提供通用软件，但不包含 CIX 专有硬件的驱动�
 
 ### 4.2 制作安装 U 盘
 
-使用 **balenaEtcher**（支持 Windows/Linux/macOS）：
+使用 **[balenaEtcher](https://etcher.balena.io/)**（支持 Windows/Linux/macOS）：
 
 1. 下载并安装 balenaEtcher
 2. 插入 U 盘（建议 8GB 以上）
@@ -487,8 +493,7 @@ sudo apt update
 
 ### 9.2 获取帮助
 
-- **社区论坛**：访问 CIX 官方社区
-- **GitHub Issues**：提交问题报告
+- **GitHub Issues**：[提交问题报告](https://github.com/cixtech/cix-linux-main/issues/new)
 
 ---
 
