@@ -1,6 +1,6 @@
 ## Overview
 
-This manual is intended for **kernel developers and community early adopters** who want to install and use the CIX open-source driver solution on the Radxa Orion O6 platform (CIX P1 SoC).
+This manual is intended for **kernel developers and community early adopters** who want to install and use the CIX open-source driver solution on the Radxa Orion O6/Radxa Orion O6N platform (CIX P1 SoC).
 
 ### About the Open-Source Driver Solution
 
@@ -120,8 +120,14 @@ CIX previously provided full DD Image files requiring users to flash an entire d
 ### 3.1 Hardware Requirements
 
 - **SoC**: CIX P1 series
-- **Platform**: Radxa Orion O6
-- **BIOS**: Update to the latest version following the [Radxa documentation](https://docs.radxa.com/orion/o6/low-level-dev/bios)
+- **Platform**: Radxa Orion O6/Radxa Orion O6N
+- **BIOS**: Update to the latest version following the Radxa documentation
+  - Orion O6: https://docs.radxa.com/orion/o6/low-level-dev/bios
+  - Orion O6N: https://docs.radxa.com/orion/o6n/low-level-dev/bios
+
+
+> ⚠️ **Required BIOS setting (kernel 7.0)**: After flashing the BIOS, you must manually enter the BIOS setup and enable the following options. Otherwise, some drivers in the 7.0 kernel will fail to load:
+> `Device Manager` → `Platform Configuration` → `Compliance Configuration` → **Enable ACPI SCMI**
 
 ### 3.2 Software Requirements
 
@@ -159,7 +165,7 @@ https://cdimage.debian.org/debian-cd/current/arm64/iso-cd/
 
 ### 4.2 Create a Bootable USB Drive
 
-Using **balenaEtcher** (Windows / Linux / macOS):
+Using **[balenaEtcher](https://etcher.balena.io/)** (Windows / Linux / macOS):
 
 1. Download and install balenaEtcher
 2. Insert a USB drive (8 GB or larger recommended)
@@ -482,8 +488,7 @@ sudo apt update
 
 ### 9.2 Getting Help
 
-- **Community forum**: Visit the CIX official community
-- **GitHub Issues**: Submit a bug report
+- **GitHub Issues**: [Submit a bug report](https://github.com/cixtech/cix-linux-main/issues/new)
 
 ---
 
