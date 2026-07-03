@@ -14,11 +14,17 @@
 
 ## 1. 快速安装流程总结
 
+### 1.1 安装步骤概览
 | 阶段 | 关键命令 |
 |------|----------|
 | **Debian12 下载地址** | [`https://archive.cixtech.com/cdimage_debian/debian-12.13.0-arm64-DVD-cix-20260514.iso`](https://archive.cixtech.com/cdimage_debian/debian-12.13.0-arm64-DVD-cix-20260514.iso) |
 | **安装 Debian 12** | 制作 U 盘 → 图形化安装 → 重启 |
 | **一键安装P1驱动** | `curl -fsSL https://archive.cixtech.com/cix-repo-community.sh \| sudo sh` → 选择 2 → `sudo reboot` |
+
+### 1.2 硬件要求
+
+- **SoC**: CIX P1 系列芯片
+- **平台**: MG、Radxa、BQ、EVB
 
 ---
 

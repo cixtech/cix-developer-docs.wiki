@@ -14,11 +14,18 @@
 
 ## 1. Quick Installation Summary
 
+### 1.1 Installation Overview
+
 | Phase | Key Commands |
 |-------|--------------|
 | **Debian 12 ISO Download** | [`https://archive.cixtech.com/cdimage_debian/debian-12.13.0-arm64-DVD-cix-20260514.iso`](https://archive.cixtech.com/cdimage_debian/debian-12.13.0-arm64-DVD-cix-20260514.iso) |
 | **Install Debian 12** | Create USB → graphical install → reboot |
 | **One-Click P1 Driver** | `curl -fsSL https://archive.cixtech.com/cix-repo-community.sh \| sudo sh` → select 2 → `sudo reboot` |
+
+### 1.2 Hardware Requirements
+
+- **SoC**: CIX P1 chip series
+- **平台**: MG, Radxa, BQ, EVB
 
 ---
 
